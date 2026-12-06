@@ -51,7 +51,9 @@ public class TraversalReview {
      * @return the sum of the positive values in the tree
      */
     public static int positiveSum(TreeNode node) {
-        return -1;
+        if (node == null) return 0;
+        int self = (node.data > 0) ? node.data : 0;
+        return self + positiveSum(node.left) + positiveSum(node.right);
     }
 
     /**
@@ -77,7 +79,11 @@ public class TraversalReview {
      * @return
      */
     public static int evenMax(TreeNode node) {
-        return Integer.MIN_VALUE;
+        if (node == null) return Integer.MIN_VALUE;
+        int best = Math.max(evenMax(node.left), evenMax(node.right));
+        if (node.data % 2 == 0) best = Math.max(best, node.data);
+        return best;
+
     }
 
     /**

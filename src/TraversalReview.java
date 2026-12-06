@@ -170,7 +170,9 @@ public class TraversalReview {
      * @return whether there is it least one zero value in the tree.
      */
     public static boolean hasZero(TreeNode node) {
-        return false;
+        if (node == null) return false;
+        return node.data == 0 || hasZero(node.left) || hasZero(node.right);
+
     }
 
     /**
@@ -198,7 +200,8 @@ public class TraversalReview {
      * @return whether every value is divisible by k
      */
     public static boolean hasNonDivisible(TreeNode node, int k) {
-        return false;
+        if (node == null) return false;
+        return node.data % k != 0 || hasNonDivisible(node.left, k) || hasNonDivisible(node.right, k);
     }
 
     /**
